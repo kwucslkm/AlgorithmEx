@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: member-board-postgres
+    restart: always
+    environment:
+      POSTGRES_DB: member_board
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: password123
+      POSTGRES_HOST_AUTH_METHOD: trust
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - member-board-network
+
+volumes:
+  postgres_data:
+
+networks:
+  member-board-network:
+    driver: bridge
